@@ -59,3 +59,51 @@
     apb2-prescaler = <1>;
     apb3-prescaler = <1>;
 };
+
+&i2c1 {
+	pinctrl-0 = <&i2c1_scl_pb6 &i2c1_sda_pb7>;
+        pinctrl-names = "default";
+        status = "okay";
+        clock-frequency = <I2C_BITRATE_FAST>;
+
+	bmm350@14 {
+		compatible = "bosch,bmm350";
+		reg = <0x14>;
+		drdy-gpios = <&gpiod 5 GPIO_ACTIVE_HIGH>;/* want to verify*/
+		status = "okay";
+
+	};
+};
+		
+&i2c4 {
+	pinctrl-0 = <&i2c4_scl_pd12 &i2c4_sda_pd13>;
+        pinctrl-names = "default";
+        status = "okay";
+        clock-frequency = <I2C_BITRATE_FAST>;
+
+	bmp581@46 {
+		compatible = "bosch,bmp581";
+                reg = <0x46>;
+		int-gpios = <&gpiob 10 GPIO_ACTIVE_HIGH>;
+                status = "okay";
+	};
+};
+
+&spi4 {
+	pinctrl-0 = <&spi4_sck_pe2 &spi4_miso_pe5 &spi4_mosi_pe6>;
+	pinctrl-names = "default";
+	status = "okay";
+	cs-gpios = <&gpioe 4 GPIO_ACTIVE_LOW>;
+
+	imu42688@0 {
+		compatible = "invensense,icm42688";
+		reg = <0>;
+		spi-max-frequency = <10000>;/*want to check*/
+		int-gpios = <&gpioe 3 GPIO_ACTIVE_HIGH>;/* int2 is not defined in the invensense,icm4268x.yaml */
+	};
+};		
+			
+
+
+
+
