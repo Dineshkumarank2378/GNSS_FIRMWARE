@@ -1,0 +1,6 @@
+board:
+  name: gnss_dev_board
+  full_name: GNSS Development Board
+  vendor: st
+  socs:
+    - name: stm32h563xx

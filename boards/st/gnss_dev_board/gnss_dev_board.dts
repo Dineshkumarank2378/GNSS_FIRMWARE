@@ -1,0 +1,61 @@
+/dts-v1/;
+
+#include <st/h5/stm32h563Xg.dtsi>
+#include <st/h5/stm32h563vgtx-pinctrl.dtsi>
+#include <zephyr/dt-bindings/input/input-event-codes.h>
+
+/{
+	model = "GNSS Development Board";
+	compatible = "st,gnss-dev-board";
+
+	chosen{
+		zephyr,sram = &sram1;
+		zephyr,flash  = &flash0;
+	};
+
+	aliases{
+		led0 = &user_led;
+		led1 = &gn_led;
+	};
+
+	leds{
+		compatible = "gpio-leds";
+		user_led: user_led {
+			gpios = <&gpioe 12 GPIO_ACTIVE_HIGH>;
+			label = "User LED";
+		};
+		gn_led: gn_led {
+			gpios = <&gpiod 3 GPIO_ACTIVE_HIGH>;
+			label = "GN LED";
+		};
+	};
+
+	buttons {
+		compatible = "gpio-keys";
+
+		user_button: user_button{
+			gpios = <&gpiod 4 GPIO_ACTIVE_LOW>;
+			label = "USER BUTTON";
+			zephyr,code = <INPUT_KEY_0>;
+		};
+	};
+};
+
+&usart1 {
+    pinctrl-0 = <&usart1_tx_pa9 &usart1_rx_pa10>;
+    pinctrl-names = "default";
+    status = "okay";
+};
+
+&clk_hsi {
+	status = "okay";
+};
+
+&rcc {
+    clocks = <&clk_hsi>;
+    clock-frequency = <64000000>;
+    ahb-prescaler = <1>;
+    apb1-prescaler = <1>;
+    apb2-prescaler = <1>;
+    apb3-prescaler = <1>;
+};
