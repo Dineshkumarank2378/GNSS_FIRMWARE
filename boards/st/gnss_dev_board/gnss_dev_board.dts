@@ -39,12 +39,20 @@
 			zephyr,code = <INPUT_KEY_0>;
 		};
 	};
+
+	can_transceiver: can-phy0 {
+		compatible = "can-transceiver-gpio";
+		standby-gpios = <&gpiod 7 GPIO_ACTIVE_HIGH>;
+		max-bitrate = <2000000>;
+		#phy-cells = <0>;
+		status = "okay";
+	};
 };
 
 &usart1 {
-    pinctrl-0 = <&usart1_tx_pa9 &usart1_rx_pa10>;
-    pinctrl-names = "default";
-    status = "okay";
+	pinctrl-0 = <&usart1_tx_pa9 &usart1_rx_pa10>;
+	pinctrl-names = "default";
+	status = "okay";
 };
 
 &clk_hsi {
@@ -52,10 +60,26 @@
 };
 
 &rcc {
-    clocks = <&clk_hsi>;
-    clock-frequency = <64000000>;
-    ahb-prescaler = <1>;
-    apb1-prescaler = <1>;
-    apb2-prescaler = <1>;
-    apb3-prescaler = <1>;
+	clocks = <&clk_hsi>;	
+	clock-frequency = <64000000>;
+	ahb-prescaler = <1>;
+	apb1-prescaler = <1>;
+	apb2-prescaler = <1>;
+	apb3-prescaler = <1>;
 };
+
+&sdmmc1{
+	pinctrl-0 = <&sdmmc1_d0_pc8 &sdmmc1_d1_pc9 &sdmmc1_d2_pc10 &sdmmc1_d3_pc11 &sdmmc1_ck_pc12 &sdmmc1_cmd_pd2>;
+	pinctrl-names = "default";
+	bus-width = <4>;
+	cd-gpios = <&gpioa 8 GPIO_ACTIVE_LOW>;
+	status = "okay";
+};
+
+&fdcan1 {
+	pinctrl-0 = <&fdcan1_rx_pd0 &fdcan1_tx_pd1>;
+	pinctrl-names = "default";
+	phys = <&can_transceiver>;
+	status = "okay";
+};
+
