@@ -119,7 +119,7 @@
 	imu42688@0 {
 		compatible = "invensense,icm42688";
 		reg = <0>;
-		spi-max-frequency = <24000000>; /*want to check*/
+		spi-max-frequency = <24000000>;  		
 		int-gpios = <&gpioe 3 GPIO_ACTIVE_HIGH>; /* int2 is not defined in the invensense,icm4268x.yaml */
 	};
 };
